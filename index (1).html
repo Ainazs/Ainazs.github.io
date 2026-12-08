@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ainaz Salehi</title>
+<meta name="description" content="Fourth-year software engineering student at York University. Geospatial data, machine learning, and the plumbing that connects them.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,300..900;1,62..125,300..900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#ecefe8;
+    --paper-2:#e2e6dd;
+    --ink:#16262b;
+    --ink-soft:#4b5d5c;
+    --rule:#c3cbc2;
+    --mark:#9a5a1e;
+    --mineral:#2b6a7c;
+    --measure:64ch;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:"Archivo",system-ui,sans-serif;
+    font-variation-settings:"wdth" 100,"wght" 400;
+    font-size:clamp(1rem,0.96rem + 0.2vw,1.0625rem);
+    line-height:1.6;
+  }
+  a{color:inherit;text-decoration:none;border-bottom:1px solid var(--mark);padding-bottom:1px}
+  a:hover{background:var(--mark);color:var(--paper);border-color:var(--mark)}
+  a:focus-visible{outline:2px solid var(--mineral);outline-offset:3px;background:none;color:inherit}
+  .wrap{max-width:62rem;margin:0 auto;padding:0 1.5rem}
+
+  /* ---- masthead ---- */
+  .masthead{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;padding:1.5rem 0;flex-wrap:wrap}
+  .sig{font-variation-settings:"wdth" 112,"wght" 700;letter-spacing:-0.01em}
+  .nav{display:flex;gap:1.25rem;font-size:0.9375rem}
+  .nav a{border:none;padding:0}
+  .nav a:hover{background:none;color:var(--mark)}
+
+  /* ---- hero ---- */
+  .hero{padding:2rem 0 3.5rem;border-top:1px solid var(--rule)}
+  h1{
+    font-variation-settings:"wdth" 118,"wght" 800;
+    font-size:clamp(2.75rem,1.6rem + 5.4vw,6rem);
+    line-height:0.92;
+    letter-spacing:-0.025em;
+    margin:2.5rem 0 1.25rem;
+  }
+  .lede{max-width:var(--measure);font-size:clamp(1.0625rem,1rem + 0.4vw,1.25rem);color:var(--ink-soft);margin:0 0 1.75rem}
+  .lede strong{font-variation-settings:"wdth" 100,"wght" 600;color:var(--ink)}
+  .status{font-size:0.9375rem;color:var(--ink-soft);display:flex;gap:0.5rem;flex-wrap:wrap;align-items:center}
+  .status span{white-space:nowrap}
+  .sep{color:var(--rule)}
+
+  /* ---- survey figure ---- */
+  .survey{
+    position:relative;
+    height:clamp(150px,22vw,230px);
+    margin-top:2.75rem;
+    border:1px solid var(--rule);
+    background-color:var(--paper-2);
+    background-image:
+      linear-gradient(to right,rgba(43,106,124,0.14) 1px,transparent 1px),
+      linear-gradient(to bottom,rgba(43,106,124,0.14) 1px,transparent 1px);
+    background-size:calc(100%/12) calc(100%/4);
+    overflow:hidden;
+  }
+  .survey svg{position:absolute;inset:0;width:100%;height:100%}
+  .contour{fill:none;stroke:var(--mineral);stroke-width:1;opacity:0.33}
+  .site{fill:var(--mark)}
+  .site-ring{fill:none;stroke:var(--mark);stroke-width:1.25;opacity:0.65}
+  .survey figcaption{
+    position:absolute;right:0;bottom:0;
+    background:var(--paper);
+    border-left:1px solid var(--rule);border-top:1px solid var(--rule);
+    padding:0.35rem 0.6rem;
+    font-size:0.75rem;color:var(--ink-soft);
+  }
+  @media (prefers-reduced-motion:no-preference){
+    .site,.site-ring{opacity:0;animation:drop 0.5s ease-out forwards}
+    .site-ring{animation-name:ring}
+    @keyframes drop{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+    @keyframes ring{from{opacity:0}to{opacity:0.65}}
+  }
+
+  /* ---- sections ---- */
+  section{padding:3.5rem 0;border-top:1px solid var(--rule)}
+  h2{
+    font-variation-settings:"wdth" 108,"wght" 700;
+    font-size:clamp(1.5rem,1.3rem + 0.9vw,2rem);
+    letter-spacing:-0.015em;
+    margin:0 0 1.5rem;
+  }
+  h3{
+    font-variation-settings:"wdth" 104,"wght" 700;
+    font-size:1.3125rem;
+    letter-spacing:-0.01em;
+    margin:0 0 0.25rem;
+  }
+  p{max-width:var(--measure);margin:0 0 1rem}
+
+  .prose p:last-child{margin-bottom:0}
+
+  /* ---- work ---- */
+  .entry{padding:2.25rem 0;border-top:1px dotted var(--rule)}
+  .entry:first-of-type{border-top:none;padding-top:0}
+  .role{font-size:0.9375rem;color:var(--mineral);font-variation-settings:"wdth" 100,"wght" 600;margin:0 0 1rem}
+  .line{display:grid;grid-template-columns:8.5rem 1fr;gap:0 1.5rem;max-width:calc(var(--measure) + 10rem);margin:0 0 0.85rem}
+  .line dt{font-size:0.875rem;color:var(--ink-soft);padding-top:0.2rem;font-variation-settings:"wdth" 94,"wght" 600}
+  .line dd{margin:0}
+  .tags{display:flex;flex-wrap:wrap;gap:0.4rem;margin:1.25rem 0 0;padding:0;list-style:none}
+  .tags li{font-size:0.8125rem;color:var(--ink-soft);border:1px solid var(--rule);padding:0.15rem 0.5rem}
+  .repo{margin-top:1.1rem;font-size:0.9375rem}
+
+  /* ---- skills ---- */
+  .skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:1.75rem}
+  .skills h3{font-size:0.9375rem;font-variation-settings:"wdth" 94,"wght" 700;color:var(--mineral);margin-bottom:0.4rem}
+  .skills p{margin:0;max-width:none}
+
+  /* ---- contact ---- */
+  .contact-list{list-style:none;margin:0;padding:0;font-size:1.0625rem}
+  .contact-list li{padding:0.45rem 0}
+  footer{padding:2rem 0 3rem;border-top:1px solid var(--rule);font-size:0.8125rem;color:var(--ink-soft)}
+
+  @media (max-width:40rem){
+    .line{grid-template-columns:1fr;gap:0.15rem}
+    .line dt{padding-top:0}
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header class="masthead">
+    <div class="sig">Ainaz Salehi</div>
+    <nav class="nav">
+      <a href="#work">Work</a>
+      <a href="#background">Background</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <div class="hero">
+    <h1>Ainaz Salehi</h1>
+    <p class="lede">Fourth-year software engineering student at York University. I work on <strong>geospatial data</strong>, <strong>machine learning</strong>, and the unglamorous plumbing that connects them to the people who use it.</p>
+    <div class="status">
+      <span>Lassonde School of Engineering, co-op stream</span>
+      <span class="sep">/</span>
+      <span>Graduating September 2027</span>
+      <span class="sep">/</span>
+      <span>Toronto</span>
+    </div>
+
+    <figure class="survey">
+      <svg viewBox="0 0 1200 240" preserveAspectRatio="none" aria-hidden="true">
+        <path class="contour" d="M0,186 C120,168 180,138 300,142 C420,146 470,186 600,178 C730,170 790,124 900,130 C1010,136 1100,170 1200,160"/>
+        <path class="contour" d="M0,148 C130,132 190,98 310,104 C430,110 480,148 600,140 C720,132 800,86 910,92 C1020,98 1110,132 1200,122"/>
+        <path class="contour" d="M0,110 C140,96 200,58 320,66 C440,74 490,110 600,102 C710,94 810,48 920,54 C1030,60 1120,94 1200,84"/>
+        <g class="marks">
+          <circle class="site-ring" cx="196" cy="140" r="9" style="animation-delay:.10s"/>
+          <circle class="site" cx="196" cy="140" r="3.5" style="animation-delay:.10s"/>
+          <circle class="site-ring" cx="408" cy="108" r="9" style="animation-delay:.18s"/>
+          <circle class="site" cx="408" cy="108" r="3.5" style="animation-delay:.18s"/>
+          <circle class="site-ring" cx="553" cy="172" r="9" style="animation-delay:.26s"/>
+          <circle class="site" cx="553" cy="172" r="3.5" style="animation-delay:.26s"/>
+          <circle class="site-ring" cx="742" cy="126" r="9" style="animation-delay:.34s"/>
+          <circle class="site" cx="742" cy="126" r="3.5" style="animation-delay:.34s"/>
+          <circle class="site-ring" cx="889" cy="78" r="9" style="animation-delay:.42s"/>
+          <circle class="site" cx="889" cy="78" r="3.5" style="animation-delay:.42s"/>
+          <circle class="site-ring" cx="1048" cy="150" r="9" style="animation-delay:.50s"/>
+          <circle class="site" cx="1048" cy="150" r="3.5" style="animation-delay:.50s"/>
+        </g>
+      </svg>
+      <figcaption>Producing mine sites over tiled Sentinel-2 coverage, Oresight</figcaption>
+    </figure>
+  </div>
+
+  <section id="work">
+    <h2>Work</h2>
+
+    <article class="entry">
+      <h3>Oresight</h3>
+      <p class="role">Capstone project, with one teammate</p>
+      <p>A segmentation model that finds geological features in satellite imagery, trained against known mine locations in Ontario.</p>
+      <dl class="line">
+        <dt>What I did</dt>
+        <dd>Built the satellite data acquisition and tiling pipeline, pulling Sentinel-2 imagery through the Google Earth Engine API. Processed the Ontario Mineral Inventory, 18,881 records, down to roughly 261 producing mine sites for use as labels. My teammate and I worked on the SegFormer architecture together in PyTorch.</dd>
+      </dl>
+      <dl class="line">
+        <dt>What I learned</dt>
+        <dd>The dataset was the project. I expected the modelling to be the hard part, and it wasn't. Turning 18,881 records of uneven quality into 261 usable labels meant deciding what counts as a producing site, and every one of those decisions changed what the model could see.</dd>
+      </dl>
+      <dl class="line">
+        <dt>What I'd do differently</dt>
+        <dd>We ran the first half of the project waterfall and switched to agile partway through. Had we started agile, I would have had the time to test the model properly instead of testing it at the end.</dd>
+      </dl>
+      <ul class="tags">
+        <li>PyTorch</li><li>SegFormer</li><li>Google Earth Engine</li><li>Sentinel-2</li><li>Python</li><li>geopandas</li>
+      </ul>
+      <p class="repo"><a href="https://github.com/Ainazs/OreSight">Repository on GitHub</a></p>
+    </article>
+
+    <article class="entry">
+      <h3>Workflow automation migration</h3>
+      <p class="role">Co-op, Ontario Public Service, Application Analyst and Developer</p>
+      <p>Moving internal workflow automations off Power Automate and onto Azure Logic Apps. Described in general terms here, without internal system detail.</p>
+      <dl class="line">
+        <dt>What I did</dt>
+        <dd>I was assigned the migration at the start of the term, having used neither tool before. Rather than rebuild each automation by hand, I am writing a converter that reads exported flow definitions and produces Logic Apps code-view JSON, handling connection references as cleanly as the two formats allow.</dd>
+      </dl>
+      <dl class="line">
+        <dt>What I learned</dt>
+        <dd>The difference between a migration and a translation. The two services express the same logic differently, so some constructs have no clean equivalent, and the right answer is sometimes to flag one for a person rather than force the conversion.</dd>
+      </dl>
+      <dl class="line">
+        <dt>What I'd do differently</dt>
+        <dd>I spent too long working through the interface before accepting that the complicated parts of the conversion were never going to happen that way.</dd>
+      </dl>
+      <ul class="tags">
+        <li>Azure Logic Apps</li><li>Power Automate</li><li>JSON</li><li>Python</li>
+      </ul>
+    </article>
+
+  </section>
+
+  <section id="background">
+    <h2>Background</h2>
+    <div class="prose">
+      <p>I grew up in Iran and moved to Toronto for high school. I chose software engineering because of my uncle, who works in the industry and was the first person to show me that the thing on the screen was something a person had decided and built. I chose York partly to stay near family, and the co-op stream because I wanted the degree to include real work rather than coursework about it.</p>
+      <p>Alongside my degree I am an undergraduate research assistant at York's GeoVA Laboratory, supervised by Prof. Mojgan Jadidi, Prof. Manos Papagelis and Prof. Gunho Sohn, and an NSERC CREATE SMART trainee in the Digital Twin Mobility theme. I am currently on co-op with the Ontario Public Service as an application analyst and developer.</p>
+      <p>Four years in, the part I did not expect is how much of engineering is working out what the problem actually is. My requirements and testing courses gave me the vocabulary for that. The research lab gave me the habit.</p>
+    </div>
+  </section>
+
+  <section id="skills">
+    <h2>Skills</h2>
+    <div class="skills">
+      <div>
+        <h3>Languages</h3>
+        <p>Python, Java, JavaScript and TypeScript</p>
+      </div>
+      <div>
+        <h3>Web</h3>
+        <p>React, Next.js, Vite, Flask, Firebase</p>
+      </div>
+      <div>
+        <h3>Machine learning</h3>
+        <p>PyTorch, SegFormer, Stable Baselines3, Gymnasium</p>
+      </div>
+      <div>
+        <h3>Geospatial and simulation</h3>
+        <p>Google Earth Engine API, geopandas, NVIDIA Omniverse, OpenUSD</p>
+      </div>
+      <div>
+        <h3>Cloud and automation</h3>
+        <p>Azure Logic Apps, Power Automate</p>
+      </div>
+      <div>
+        <h3>Coursework that changed how I work</h3>
+        <p>Software requirements engineering, software testing, enterprise application integration</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <h2>Contact</h2>
+    <p>Open to software and research roles in geospatial systems, simulation and machine learning.</p>
+    <ul class="contact-list">
+      <li><a href="mailto:ainaz04@my.yorku.ca">ainaz04@my.yorku.ca</a></li>
+      <li><a href="https://www.linkedin.com/in/ainaz-salehi/">linkedin.com/in/ainaz-salehi</a></li>
+      <li><a href="https://github.com/Ainazs">github.com/Ainazs</a></li>
+    </ul>
+  </section>
+
+  <footer>
+    Ainaz Salehi, Toronto. Last updated December 2026.
+  </footer>
+</div>
+
+</body>
+</html>
