@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Work Portfolio &middot; Ainaz Salehi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,300..900;1,62..125,300..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="masthead">
+    <div class="sig"><a href="index.html">Ainaz Salehi</a></div>
+    <nav class="nav">
+      <a href="index.html">About</a>
+      <a href="career.html">Career</a>
+      <a href="goals.html">Goals</a>
+      <a href="work.html" aria-current="page">Work Portfolio</a>
+      <a href="projects.html">Projects</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </header>
+
+  <h1 class="page-title">Work Portfolio</h1>
+
+  <section>
+    <div class="prose">
+      <p>Co-op Application Analyst and Developer, Ontario Public Service, September 2026 to April 2027. This is government work, so everything below is described in general terms: no system names, no internal data, no code.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="entry">
+      <h3>Automating a workflow platform migration</h3>
+      <p class="role">My main project for the term</p>
+      <dl class="line">
+        <dt>What I did</dt>
+        <dd>I was assigned to move a set of internal workflow automations from Power Automate onto Azure Logic Apps, having used neither tool before. Rebuilding each one by hand would have worked for a handful and failed for an environment, so I counted the connector operations across the team's flows first. A small group of operations accounted for most of them, which meant the job could be done with reusable templates and code rather than by hand. I wrote a converter that reads an exported flow definition and produces deployable Logic Apps JSON.</dd>
+      </dl>
+      <dl class="line">
+        <dt>Result</dt>
+        <dd>The converter handles every action it has a template for, including actions nested inside loops, conditions and switches, and lists anything it cannot place for a person to finish rather than guessing. A companion script backs up what is already deployed, uploads the converted workflow and confirms it by comparing checksums. The first verified deployment went through on 23 November.</dd>
+      </dl>
+      <ol class="flow">
+        <li>Export the flow definition</li>
+        <li>Strip the settings that only the old platform uses</li>
+        <li>Walk every action, nested ones included</li>
+        <li>Match each action to a template</li>
+        <li>Convert it, or flag it for a person</li>
+        <li>Upload and verify</li>
+      </ol>
+      <p class="flow-cap">What the converter does to one flow.</p>
+      <dl class="line">
+        <dt>What I learned</dt>
+        <dd>The difference between a migration and a translation. The two services express the same logic differently, so some constructs have no clean equivalent. The useful instinct turned out to be the opposite of the one I started with: not to force a conversion, but to make the tool say plainly when it cannot do something, so a person looks at it instead of trusting a wrong answer.</dd>
+      </dl>
+      <dl class="line">
+        <dt>What I would do differently</dt>
+        <dd>I spent too long working through the interface before accepting that the complicated parts of the conversion were never going to happen that way. Counting the connector operations across the flows was the move that unlocked the project, and I could have done it in week one instead of after a month of patching.</dd>
+      </dl>
+      <dl class="line">
+        <dt>Built with</dt>
+        <dd>PowerShell, Azure Logic Apps, Power Automate, JSON</dd>
+      </dl>
+      <ul class="tags">
+        <li>Critical Thinking and Problem-Solving</li>
+        <li>Agility and Adaptability</li>
+        <li>Communication</li>
+      </ul>
+      <p class="tag-why">I replaced a per-case fix with a general one after measuring where the work actually was, learned two unfamiliar platforms well enough to build on them, and wrote the documentation that lets the team keep the tool after my term ends.</p>
+    </div>
+  </section>
+
+  <footer>
+    Ainaz Salehi &middot; <a href="mailto:ainaz04@my.yorku.ca">ainaz04@my.yorku.ca</a> &middot; Last updated 12 December 2026
+  </footer>
+</div>
+</body>
+</html>

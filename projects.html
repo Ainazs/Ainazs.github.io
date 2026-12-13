@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Projects &middot; Ainaz Salehi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,300..900;1,62..125,300..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="masthead">
+    <div class="sig"><a href="index.html">Ainaz Salehi</a></div>
+    <nav class="nav">
+      <a href="index.html">About</a>
+      <a href="career.html">Career</a>
+      <a href="goals.html">Goals</a>
+      <a href="work.html">Work Portfolio</a>
+      <a href="projects.html" aria-current="page">Projects</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </header>
+
+  <h1 class="page-title">Projects</h1>
+
+  <section>
+    <div class="entry">
+      <h3>Oresight</h3>
+      <p class="role">Capstone project, ENG 4000, six-person team &middot; September 2025 to April 2026</p>
+      <p>A segmentation model that finds geological features in satellite imagery, trained against known mine locations on the Canadian Precambrian Shield, built for a mineral exploration partner who wanted to narrow down where to send a sampling crew.</p>
+      <dl class="line">
+        <dt>What I did</dt>
+        <dd>Built the satellite data acquisition and tiling pipeline, pulling Sentinel-2 imagery through the Google Earth Engine API. Processed the Ontario Mineral Inventory, 18,881 records, down to roughly 261 producing mine sites for use as labels. Worked on the SegFormer architecture in PyTorch with another member of the team, and built the inference and visualization side so the model's output could be read by people who were not going to read a confusion matrix.</dd>
+      </dl>
+      <dl class="line">
+        <dt>Result</dt>
+        <dd>Precision 0.92, recall 0.77, F1 0.84. The model is cautious: when it marks a site it is usually right, but it misses close to a quarter of the real ones. With under 300 labelled samples against the 1,000 the design called for, that trade-off is the dataset showing through rather than the architecture.</dd>
+      </dl>
+      <dl class="line">
+        <dt>What I learned</dt>
+        <dd>The dataset was the project. I expected the modelling to be the hard part and it wasn't. Turning 18,881 records of uneven quality into 261 usable labels meant deciding what counts as a producing site, and every one of those decisions changed what the model could see.</dd>
+      </dl>
+      <dl class="line">
+        <dt>What I would do differently</dt>
+        <dd>We ran the first half of the project waterfall and switched to agile partway through. Had we started agile, I would have had the time to test the model properly instead of testing it at the end, and the label definitions would have been revised deliberately rather than discovered by running into problems.</dd>
+      </dl>
+      <dl class="line">
+        <dt>Built with</dt>
+        <dd>Python, PyTorch, SegFormer, Google Earth Engine, Sentinel-2, geopandas, QGIS</dd>
+      </dl>
+      <ul class="tags">
+        <li>Critical Thinking and Problem-Solving</li>
+        <li>Communication</li>
+      </ul>
+      <p class="tag-why">The hard judgment here was defining a label, not choosing a model, and the work only counted once the output was legible to a non-technical reviewer.</p>
+      <p class="repo"><a href="https://github.com/Ainazs/OreSight">Repository on GitHub</a></p>
+    </div>
+
+    <div class="entry">
+      <h3>Salon AI</h3>
+      <p class="role">Course project, seven-person team &middot; January to April 2025</p>
+      <p>A full-stack salon booking platform with an AI recommendation service: customers book appointments, and a separate model suggests styles based on their history.</p>
+      <dl class="line">
+        <dt>What I did</dt>
+        <dd>Front end and booking workflows. I built the interactive interfaces and the multi-step booking flow in Next.js and React, and designed the relational schema for user, appointment and service data. The AI recommender ran as its own service behind the application.</dd>
+      </dl>
+      <dl class="line">
+        <dt>Result</dt>
+        <dd>A working application with secure sign-in, an admin-side scheduling system, and the recommender integrated and serving suggestions from customer history. It held up under simulated traffic across a load-balanced deployment.</dd>
+      </dl>
+      <dl class="line">
+        <dt>What I learned</dt>
+        <dd>Where a system actually breaks is between its parts. Booking state did not always reflect in the interface because of asynchronous lag, and sessions behaved inconsistently when tokens expired. Neither bug lived in the front end or the back end on its own, which is why neither of us found it while working alone.</dd>
+      </dl>
+      <dl class="line">
+        <dt>What I would do differently</dt>
+        <dd>Integration testing, much earlier. We tested our own pieces thoroughly and left the seams until late, which is exactly where the time went. I would also want real test data sooner: the recommender looked broken for a while when the actual problem was that it had nothing to learn from.</dd>
+      </dl>
+      <dl class="line">
+        <dt>Built with</dt>
+        <dd>Next.js, React, Tailwind CSS, Flask, PostgreSQL</dd>
+      </dl>
+      <ul class="tags">
+        <li>Communication</li>
+        <li>Agility and Adaptability</li>
+      </ul>
+      <p class="tag-why">Seven people building overlapping features meant the coordination was the engineering problem, and most of what went wrong traced back to an assumption nobody had said out loud.</p>
+    </div>
+  </section>
+
+  <footer>
+    Ainaz Salehi &middot; <a href="mailto:ainaz04@my.yorku.ca">ainaz04@my.yorku.ca</a> &middot; Last updated 12 December 2026
+  </footer>
+</div>
+</body>
+</html>
